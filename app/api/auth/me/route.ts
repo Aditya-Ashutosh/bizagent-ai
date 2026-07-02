@@ -1,0 +1,13 @@
+import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import { getAgentByUserId } from "@/lib/db";
+
+export async function GET() {
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ user: null });
+  const agent = getAgentByUserId(user.id);
+  return NextResponse.json({
+    user: { id: user.id, email: user.email, plan: user.plan },
+    agent,
+  });
+}
